@@ -316,6 +316,8 @@ jobs:
             cp ./susfs4ksu/kernel_patches/include/linux/* ./common/include/linux/
             cd ./common
             patch -p1 -F 3 < 50_add_susfs_in_gki-${{ env.ANDROID_VERSION }}-${{ env.KERNEL_VERSION }}.patch || true
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/$GITHUB_REF_NAME/lib/fix-susfs-6.12.sh" -o /tmp/fix-susfs-6.12.sh
+          bash /tmp/fix-susfs-6.12.sh . || true
             cd ..
           else
             echo "已选择无内置KernelSU模式，跳过susfs配置..."
